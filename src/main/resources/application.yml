@@ -1,0 +1,14 @@
+server:
+  port: 8848
+
+spring:
+  application:
+    name: webhook-learning
+  datasource:
+    url: jdbc:mysql://localhost:3306/webhook_learning_db
+    username: root
+    password: 9840115582
+  jpa:
+    hibernate:
+      ddl-auto: none
+

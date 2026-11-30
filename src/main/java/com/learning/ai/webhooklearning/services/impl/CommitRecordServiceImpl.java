@@ -42,4 +42,19 @@ public class CommitRecordServiceImpl implements CommitRecordService {
             throw new IllegalArgumentException("Invalid webhook payload", e);
         }
     }
+
+    @Transactional
+    public void saveNewCommits(JsonNode commits) {
+        for (JsonNode commit : commits) {
+            String sha = commit.path("sha").asText();
+
+            if (sha.isBlank() || commitRecordRepository.existsBySha(sha)) {
+                continue;
+            }
+            CommitRecord record = new CommitRecord();
+            record.setSha(sha);
+            commitRecordRepository.save(record);
+            log.info("Saved commit: {}", sha);
+        }
+    }
 }
